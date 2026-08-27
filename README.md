@@ -5,39 +5,40 @@ AI 最终回复整理成完成摘要，通过 SMTP 发送到用户配置的收�
 
 ## 安装到 DSH
 
-在插件目录的上级目录执行以下命令，将本地插件安装到 DSH 的 `web` profile：
+将插件发布到目标部署可访问的插件仓库，或准备好插件包/目录后，在运行 DSH Web 的 profile 中安装：
 
 ```powershell
-dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
+dsh plugin --profile <profile> add <plugin-package-or-source>
 ```
 
-安装完成后，用下面的命令确认插件已被 DSH 加载：
+`<profile>` 是承载 DSH Web 的 profile；`<plugin-package-or-source>` 可以是已发布的插件包名、仓库提供的插件标识，
+或部署工具支持的本地/远程包来源。安装完成后，用下面的命令确认插件已被加载：
 
 ```powershell
-dsh plugin --profile web list
+dsh plugin --profile <profile> list
 ```
 
-输出中应包含 `dsh-email-notification@file:...`。插件会安装到 DSH 的 `web` profile，并在首次启动时创建
-`$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，新建会话时即可在 agent preset 选择器中选择 `Email`。
-插件仅在选择 `Email` 的会话中发送邮件。
+输出中应包含 `dsh-email-notification`。插件会在首次启动时创建 DSH 的 `agent-presets/email` 预设；重启 DSH Web
+后，新建会话时即可在 Agent 预设选择器中选择 **Email**。插件仅在选择 **Email** 的会话中发送邮件。
 
-如果 DSH Web 在安装前已经运行，安装或更新插件后需要重启它，使新的浏览器端 bundle 生效：
+如果 DSH Web 在安装前已经运行，安装或更新插件后需要重启对应 profile，使新的浏览器端 bundle 和 Agent 预设生效：
 
 ```powershell
-dsh --profile web --no-open
+dsh --profile <profile> --no-open
 ```
 
-本地开发版本已经验证可在不修改 DSH Web 页面源码的情况下加载浏览器端配置卡片。更新同一个本地 `file:` 插件时，
-可先移除旧包再重新安装：
+更新已经安装的同名插件时，可以先移除旧版本，再使用新的包来源安装：
 
 ```powershell
-dsh plugin --profile web remove dsh-email-notification
-dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
+dsh plugin --profile <profile> remove dsh-email-notification
+dsh plugin --profile <profile> add <plugin-package-or-source>
 ```
+
+插件通过 DSH 提供的 Host/Client 扩展接口加载配置卡片，不需要修改 DSH Web 页面源码。
 
 ## 配置
 
-启动 `dsh --profile web` 后，打开 **设置 → 插件 → 插件配置 → Email 通知**，展开配置卡片并填写：
+启动 `dsh --profile <profile>` 后，打开 **设置 → 插件 → 插件配置 → Email 通知**，展开配置卡片并填写：
 
 - 启用邮件通知
 - SMTP 服务器、端口和安全方式（QQ 邮箱通常是 `smtp.qq.com`、`465`、`SSL`）
@@ -69,7 +70,7 @@ dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notificati
 
 ![在插件配置中打开 Email 通知](res/chooseSetting.png)
 
-也可以使用旧版 JSON 配置发送器：
+对于不使用 DSH Web 配置页面的部署，也可以直接调用发送器：
 
 1. 复制配置模板：
 
@@ -131,10 +132,10 @@ dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notificati
 
 ## 开发验证
 
-在插件根目录运行：
+在插件源代码目录运行：
 
 `python -m unittest discover -s tests -v`
 
-再运行官方插件校验器：
+如果部署环境提供 DSH 插件校验器，再运行：
 
-`python C:/Users/Administrator/.codex/skills/.system/plugin-creator/scripts/validate_plugin.py .`
+`python <plugin-creator-path>/scripts/validate_plugin.py <plugin-path>`
