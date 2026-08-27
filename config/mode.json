@@ -1,0 +1,18 @@
+{
+  "id": "email",
+  "displayName": "Email",
+  "description": "完成当前任务后，将 AI 的工作摘要发送到配置的收件邮箱。",
+  "userSelectable": true,
+  "aliases": ["email", "/email"],
+  "scope": "session",
+  "completion": {
+    "event": "task.completed",
+    "sendOnlyWhen": "completed",
+    "summarySource": "assistant",
+    "handler": "./scripts/send_completion.py",
+    "command": "python scripts/send_completion.py --config config/email.config.json --event-file <event-file>"
+  },
+  "normalMode": {
+    "sendCompletionEmail": false
+  }
+}

@@ -1,18 +1,23 @@
 {
   "name": "dsh-email",
   "version": "0.1.0",
-  "description": "Dsh Email plugin",
+  "description": "Adds a selectable Email mode that sends completed-task summaries through SMTP.",
   "author": {
-    "name": "Local developer"
+    "name": "Wh0rigin",
+    "email": "805935229@qq.com"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Dsh Email",
-    "shortDescription": "Use Dsh Email in Codex.",
-    "longDescription": "Dsh Email adds a local Codex plugin scaffold.",
-    "developerName": "Local developer",
+    "displayName": "DeepSeek Email",
+    "shortDescription": "Send completed-task summaries by email.",
+    "longDescription": "Adds an Email chat mode for DeepSeek harness integrations. When a task completes, the selected recipient receives a concise summary over the configured SMTP server.",
+    "developerName": "Wh0rigin",
     "category": "Productivity",
-    "capabilities": [],
-    "defaultPrompt": "Help me use Dsh Email."
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "Select Email mode and notify me when the task is complete.",
+      "Configure SMTP and send a test completion email.",
+      "Explain the Email mode configuration."
+    ]
   }
 }

@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "smtp": {
+    "host": "smtp.qq.com",
+    "port": 465,
+    "security": "ssl",
+    "username": "your-mail@qq.com",
+    "authorizationCode": "put-your-mail-provider-app-code-here"
+  },
+  "senderEmail": "your-mail@qq.com",
+  "recipients": [
+    "recipient@example.com"
+  ],
+  "subjectPrefix": "[DeepSeek] Task completed",
+  "timeoutSeconds": 30
+}
