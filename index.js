@@ -19,7 +19,7 @@ const EmailSettingsSchema = z.object({
     port: z.number().min(1).max(65535).default(465),
     security: z.union(["ssl", "starttls", "none"]).default("ssl"),
     username: z.string().default(""),
-    authorizationCode: z.string().role("secret").default("")
+    authorizationCode: z.string().role("secret")
   }),
   senderEmail: z.string().default(""),
   recipients: z.array(z.string()).default([]),
@@ -152,7 +152,7 @@ async function sendCompletion(settings, session, turn) {
       configPath,
       "--event-file",
       eventPath
-    ], settings.smtp.authorizationCode, tempDirectory);
+    ], settings.smtp.authorizationCode ?? "", tempDirectory);
   } finally {
     await rm(tempDirectory, { recursive: true, force: true });
   }
