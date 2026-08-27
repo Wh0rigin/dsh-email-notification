@@ -21,10 +21,32 @@ dsh plugin --profile web list
 `$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，新建会话时即可在 agent preset 选择器中选择 `Email`。
 插件仅在选择 `Email` 的会话中发送邮件。
 
+如果 DSH Web 在安装前已经运行，安装或更新插件后需要重启它，使新的浏览器端 bundle 生效：
+
+```powershell
+dsh --profile web --no-open
+```
+
+本地开发版本已经验证可在不修改 DSH Web 页面源码的情况下加载浏览器端配置卡片。更新同一个本地 `file:` 插件时，
+可先移除旧包再重新安装：
+
+```powershell
+dsh plugin --profile web remove dsh-email-notification
+dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
+```
+
 ## 配置
 
-启动 `dsh --profile web` 后，打开设置中的插件配置，找到 `dsh-email-notification`，填写 SMTP 服务器、邮箱、
-收件邮箱和授权码。授权码字段是 secret，不会通过 DSH 配置接口回传。
+启动 `dsh --profile web` 后，打开 **设置 → 插件 → 插件配置 → Email 通知**，展开配置卡片并填写：
+
+- 启用邮件通知
+- SMTP 服务器、端口和安全方式（QQ 邮箱通常是 `smtp.qq.com`、`465`、`SSL`）
+- SMTP 用户名和发件邮箱
+- 一个或多个收件邮箱（多个地址用英文逗号分隔）
+- SMTP 授权码
+
+点击 **保存** 后，新建会话时在模式选择器中选择 **Email**。当前会话完成后，插件会自动整理本轮任务和 AI 最终回复，
+然后发送完成总结。授权码通过 DSH credentials 保存，只显示“已配置/未配置”状态，不会通过普通配置接口回传。
 
 也可以使用旧版 JSON 配置发送器：
 

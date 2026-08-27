@@ -10,6 +10,7 @@ import { settingsNamespace } from "@deepseek-ai/dsh-settings";
 const name = "dsh-email-notification";
 const SETTINGS_NAMESPACE = settingsNamespace(name);
 const EMAIL_PRESET_ID = "email";
+const DEFAULT_AUTHORIZATION_CODE_ENV = "DSH_EMAIL_AUTH_CODE";
 const SCRIPT_PATH = fileURLToPath(new URL("./scripts/send_completion.py", import.meta.url));
 const PRESET_SOURCE = fileURLToPath(new URL("./config/agent-presets/email", import.meta.url));
 const EmailSettingsSchema = z.object({
@@ -21,6 +22,11 @@ const EmailSettingsSchema = z.object({
     username: z.string().default(""),
     authorizationCode: z.string().role("secret")
   }),
+  smtpHost: z.string(),
+  smtpPort: z.number().min(1).max(65535),
+  smtpSecurity: z.union(["ssl", "starttls", "none"]),
+  smtpUsername: z.string(),
+  authorizationCodeEnv: z.string().role("credential-ref").default(DEFAULT_AUTHORIZATION_CODE_ENV),
   senderEmail: z.string().default(""),
   recipients: z.array(z.string()).default([]),
   subjectPrefix: z.string().default("[DeepSeek] Task completed"),
@@ -158,6 +164,15 @@ async function sendCompletion(settings, session, turn) {
   }
 }
 
+async function resolveAuthorizationCode(settings, credentials) {
+  const reference = settings.authorizationCodeEnv ?? DEFAULT_AUTHORIZATION_CODE_ENV;
+  if (credentials !== undefined) {
+    const resolved = await credentials.resolve(reference);
+    if (resolved?.value) return resolved.value;
+  }
+  return settings.smtp.authorizationCode ?? "";
+}
+
 async function ensureEmailPreset() {
   const userPresetRoot = dshHomePath(".agent-presets");
   const target = join(userPresetRoot, EMAIL_PRESET_ID);
@@ -201,7 +216,10 @@ async function apply(ctx) {
       const key = `${session.id}:${String(event.data.turn)}`;
       if (notifiedTurns.has(key)) return;
       notifiedTurns.add(key);
-      sendCompletion(settings.get(), session, event.data.turn).catch((error) => {
+      const currentSettings = settings.get();
+      resolveAuthorizationCode(currentSettings, ctx.get("credentials")).then((authorizationCode) => {
+        return sendCompletion({ ...currentSettings, smtp: { ...currentSettings.smtp, authorizationCode } }, session, event.data.turn);
+      }).catch((error) => {
         ctx.logger.warn(`dsh-email-notification: ${sanitizedError(error)}`);
       });
     });
