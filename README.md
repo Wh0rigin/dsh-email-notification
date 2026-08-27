@@ -14,6 +14,32 @@ dsh plugin --profile <profile> add <plugin-package-or-source>
 `<profile>` 是承载 DSH Web 的 profile；`<plugin-package-or-source>` 可以是已发布的插件包名、仓库提供的插件标识，
 或部署工具支持的本地/远程包来源。安装完成后，用下面的命令确认插件已被加载：
 
+下面是几种可直接参考的安装方式。示例中的 `web` 和 `production` 只是 profile 名称示例，请替换成实际使用的
+profile；如果插件包发布在私有仓库，还需要先按该仓库的要求完成登录或配置访问凭据。
+
+```powershell
+# 安装已发布的插件包
+dsh plugin --profile web add dsh-email-notification
+
+# 安装指定版本
+dsh plugin --profile production add dsh-email-notification@0.2.0
+
+# 从 GitHub 仓库安装
+dsh plugin --profile web add https://github.com/Wh0rigin/dsh-email-notification.git
+
+# 从远程 tarball 安装
+dsh plugin --profile production add https://plugins.example.com/dsh-email-notification-0.2.0.tgz
+
+# 从本地插件目录安装（适合开发或内网部署）
+dsh plugin --profile web add "file:/opt/dsh/plugins/dsh-email-notification"
+```
+
+Windows 本地目录可以使用 `file:` 前缀和正斜杠，例如：
+
+```powershell
+dsh plugin --profile web add "file:C:/dsh/plugins/dsh-email-notification"
+```
+
 ```powershell
 dsh plugin --profile <profile> list
 ```
