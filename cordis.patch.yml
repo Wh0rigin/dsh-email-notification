@@ -1,0 +1,3 @@
+- insert:
+    - id: email-notification
+      name: dsh-email-notification

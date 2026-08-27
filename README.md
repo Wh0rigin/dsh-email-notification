@@ -1,11 +1,25 @@
 # DeepSeek Email Notification
 
-`dsh-email-notification` 为 DeepSeek harness 提供可选的 `Email` 会话模式：任务真正完成后，harness 将本次
-会话的完成摘要交给 SMTP 发送器，发送到用户配置的收件邮箱。普通模式不会发送邮件。
+`dsh-email-notification` 为 DeepSeek Harness 提供可选的 `Email` 会话模式：任务真正完成后，插件将本轮用户请求和
+AI 最终回复整理成完成摘要，通过 SMTP 发送到用户配置的收件邮箱。普通模式不会发送邮件。
+
+## 安装到 DSH
+
+在本插件目录的上级目录执行：
+
+```powershell
+dsh plugin --profile web add "C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
+```
+
+插件会安装到 DSH 的 `web` profile，并在首次启动时创建 `$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，
+新建会话时即可在 agent preset 选择器中选择 `Email`。插件仅在选择 `Email` 的会话中发送邮件。
 
 ## 配置
 
-1. 复制配置模板：
+启动 `dsh --profile web` 后，打开设置中的插件配置，找到 `dsh-email-notification`，填写 SMTP 服务器、邮箱、
+收件邮箱和授权码。授权码字段是 secret，不会通过 DSH 配置接口回传。
+
+也可以使用旧版 JSON 配置发送器。复制配置模板：
 
    `Copy-Item config/email.config.example.json config/email.config.json`
 
@@ -43,10 +57,9 @@
 
 `python scripts/send_completion.py --config config/email.config.json --summary-file completion.txt`
 
-## DeepSeek harness 接入
+## 手动调用发送器
 
-插件加载时读取 `config/mode.json`，将 `id` 为 `email`、显示名为 `Email` 的模式加入会话模式选择器。
-选中后，harness 应将模式限定在当前会话，并在任务完成事件中调用：
+发送器仍支持手动处理一个完成事件：
 
 `python scripts/send_completion.py --config config/email.config.json --event-file <event-file>`
 
@@ -61,9 +74,8 @@
 }
 ```
 
-`summary` 应由 AI 根据当前会话生成，包含完成内容、变更文件、验证结果和剩余注意事项。只有
-`task.completed` 且任务状态确实为 `completed` 时才触发；等待用户澄清、审批或工具结果时不要发送。
-发送结果通过进程退出码返回：`0` 表示已发送或功能已禁用，`2` 表示配置、事件或 SMTP 错误。
+只有 `task.completed` 且任务状态确实为 `completed` 时才发送。发送结果通过进程退出码返回：`0` 表示已发送或
+功能已禁用，`2` 表示配置、事件或 SMTP 错误。
 
 ## 开发验证
 

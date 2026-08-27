@@ -1,0 +1,3 @@
+name: Email
+description: 任务完成后将 AI 完成总结发送到配置的收件邮箱。
+order: 1
