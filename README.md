@@ -5,21 +5,30 @@ AI 最终回复整理成完成摘要，通过 SMTP 发送到用户配置的收�
 
 ## 安装到 DSH
 
-在本插件目录的上级目录执行：
+在插件目录的上级目录执行以下命令，将本地插件安装到 DSH 的 `web` profile：
 
 ```powershell
 dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
 ```
 
-插件会安装到 DSH 的 `web` profile，并在首次启动时创建 `$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，
-新建会话时即可在 agent preset 选择器中选择 `Email`。插件仅在选择 `Email` 的会话中发送邮件。
+安装完成后，用下面的命令确认插件已被 DSH 加载：
+
+```powershell
+dsh plugin --profile web list
+```
+
+输出中应包含 `dsh-email-notification@file:...`。插件会安装到 DSH 的 `web` profile，并在首次启动时创建
+`$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，新建会话时即可在 agent preset 选择器中选择 `Email`。
+插件仅在选择 `Email` 的会话中发送邮件。
 
 ## 配置
 
 启动 `dsh --profile web` 后，打开设置中的插件配置，找到 `dsh-email-notification`，填写 SMTP 服务器、邮箱、
 收件邮箱和授权码。授权码字段是 secret，不会通过 DSH 配置接口回传。
 
-也可以使用旧版 JSON 配置发送器。复制配置模板：
+也可以使用旧版 JSON 配置发送器：
+
+1. 复制配置模板：
 
    `Copy-Item config/email.config.example.json config/email.config.json`
 
