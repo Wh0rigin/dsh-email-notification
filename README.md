@@ -1,4 +1,4 @@
-# DeepSeek Email Notification
+# DeepSeek Harness Email Notification
 
 `dsh-email-notification` 为 DeepSeek Harness 提供可选的 `Email` 会话模式：任务真正完成后，插件将本轮用户请求和
 AI 最终回复整理成完成摘要，通过 SMTP 发送到用户配置的收件邮箱。普通模式不会发送邮件。
