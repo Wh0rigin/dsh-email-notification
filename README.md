@@ -8,7 +8,7 @@ AI 最终回复整理成完成摘要，通过 SMTP 发送到用户配置的收�
 在本插件目录的上级目录执行：
 
 ```powershell
-dsh plugin --profile web add "C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
+dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notification\dsh-email-notification"
 ```
 
 插件会安装到 DSH 的 `web` profile，并在首次启动时创建 `$DSH_HOME/.agent-presets/email`。重启 DSH Web 后，
