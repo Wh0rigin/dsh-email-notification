@@ -1,6 +1,6 @@
 {
   "name": "dsh-email-notification",
-  "version": "0.1.0+codex.20260827100439",
+  "version": "0.1.0+codex.20260827102504",
   "description": "Adds a selectable Email mode that sends completed-task summaries through SMTP.",
   "author": {
     "name": "Wh0rigin",

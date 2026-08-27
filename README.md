@@ -52,6 +52,23 @@ dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notificati
 授权码状态显示为“已配置”，并检查 DSH Web 启动窗口中的 `dsh-email-notification` 警告。QQ 邮箱通常要求使用 SMTP
 授权码而不是网页登录密码；修改配置后要点击 **保存**，正在运行的任务不会补发历史通知。
 
+## 界面使用示例
+
+### 选择 Email 模式
+
+新建会话时，点击输入框上方的模式选择器，在列表中选择 **Email**。截图中的 Email 模式说明为“任务完成后将 AI 完成总结发送到配置的收件邮箱”。
+
+![在新建会话中选择 Email 模式](res/chooseMode.png)
+
+选择 Email 模式只对当前新建会话生效；已经运行的会话不会因为之后切换默认 Agent 预设而改变模式。
+
+### 打开 Email 通知配置
+
+点击左下角 **设置**，进入 **插件**，保持在 **插件配置** 标签页，即可看到 **Email 通知** 卡片。点击卡片右侧的展开按钮，
+即可编辑邮件通知开关、SMTP 参数、邮箱地址和授权码。
+
+![在插件配置中打开 Email 通知](res/chooseSetting.png)
+
 也可以使用旧版 JSON 配置发送器：
 
 1. 复制配置模板：
