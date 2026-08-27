@@ -1,6 +1,6 @@
-# DeepSeek Email
+# DeepSeek Email Notification
 
-`dsh-email` 为 DeepSeek harness 提供可选的 `Email` 会话模式：任务真正完成后，harness 将本次
+`dsh-email-notification` 为 DeepSeek harness 提供可选的 `Email` 会话模式：任务真正完成后，harness 将本次
 会话的完成摘要交给 SMTP 发送器，发送到用户配置的收件邮箱。普通模式不会发送邮件。
 
 ## 配置

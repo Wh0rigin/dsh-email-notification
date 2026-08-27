@@ -396,7 +396,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Completion email sent to {', '.join(settings.recipients)}.")
         return 0
     except (ConfigurationError, OSError, smtplib.SMTPException) as error:
-        print(f"dsh-email: {error}", file=sys.stderr)
+        print(f"dsh-email-notification: {error}", file=sys.stderr)
         return 2
 
 

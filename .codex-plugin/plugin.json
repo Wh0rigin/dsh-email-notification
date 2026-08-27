@@ -1,5 +1,5 @@
 {
-  "name": "dsh-email",
+  "name": "dsh-email-notification",
   "version": "0.1.0",
   "description": "Adds a selectable Email mode that sends completed-task summaries through SMTP.",
   "author": {
@@ -8,7 +8,7 @@
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "DeepSeek Email",
+    "displayName": "DeepSeek Email Notification",
     "shortDescription": "Send completed-task summaries by email.",
     "longDescription": "Adds an Email chat mode for DeepSeek harness integrations. When a task completes, the selected recipient receives a concise summary over the configured SMTP server.",
     "developerName": "Wh0rigin",
