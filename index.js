@@ -101,6 +101,16 @@ function completionEvent(session, turn) {
   };
 }
 
+function smtpTransportConfig(settings) {
+  const legacy = settings.smtp ?? {};
+  return {
+    host: settings.smtpHost ?? legacy.host,
+    port: settings.smtpPort ?? legacy.port,
+    security: settings.smtpSecurity ?? legacy.security,
+    username: settings.smtpUsername ?? legacy.username
+  };
+}
+
 function sanitizedError(error) {
   return String(error instanceof Error ? error.message : error).replace(/\s+/gu, " ").slice(0, 2000);
 }
@@ -134,13 +144,14 @@ async function sendCompletion(settings, session, turn) {
   try {
     const configPath = join(tempDirectory, "email.config.json");
     const eventPath = join(tempDirectory, "completion.json");
+    const smtp = smtpTransportConfig(settings);
     const config = {
       enabled: settings.enabled,
       smtp: {
-        host: settings.smtp.host,
-        port: settings.smtp.port,
-        security: settings.smtp.security,
-        username: settings.smtp.username,
+        host: smtp.host,
+        port: smtp.port,
+        security: smtp.security,
+        username: smtp.username,
         authorizationCode: ""
       },
       senderEmail: settings.senderEmail,
@@ -226,5 +237,5 @@ async function apply(ctx) {
   });
 }
 
-export { EmailSettingsSchema, apply, completionEvent, name, sessionSummary };
+export { EmailSettingsSchema, apply, completionEvent, name, sessionSummary, smtpTransportConfig };
 export default apply;

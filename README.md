@@ -48,6 +48,10 @@ dsh plugin --profile web add "file:C:\Users\Administrator\Desktop\dsh-notificati
 点击 **保存** 后，新建会话时在模式选择器中选择 **Email**。当前会话完成后，插件会自动整理本轮任务和 AI 最终回复，
 然后发送完成总结。授权码通过 DSH credentials 保存，只显示“已配置/未配置”状态，不会通过普通配置接口回传。
 
+如果任务完成后没有收到邮件，请确认邮件通知开关已打开、SMTP 用户名填写完整邮箱地址（例如 `805935229@qq.com`）、
+授权码状态显示为“已配置”，并检查 DSH Web 启动窗口中的 `dsh-email-notification` 警告。QQ 邮箱通常要求使用 SMTP
+授权码而不是网页登录密码；修改配置后要点击 **保存**，正在运行的任务不会补发历史通知。
+
 也可以使用旧版 JSON 配置发送器：
 
 1. 复制配置模板：
